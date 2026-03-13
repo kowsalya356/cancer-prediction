@@ -1,0 +1,58 @@
+
+
+# ----------------------------
+# 3. Load Cancer Dataset
+# ----------------------------
+
+data(BreastCancer)
+
+cat("Dataset Loaded Successfully\n")
+
+# ----------------------------
+# 4. Data Cleaning
+# ----------------------------
+
+# Remove missing values
+BreastCancer <- na.omit(BreastCancer)
+
+# Remove ID column (not useful)
+BreastCancer$Id <- NULL
+
+# Convert columns to numeric
+for(i in 1:9){
+  BreastCancer[,i] <- as.numeric(as.character(BreastCancer[,i]))
+}
+
+cat("Data Cleaning Completed\n")
+
+# ----------------------------
+# 5. Split Dataset
+# ----------------------------
+
+set.seed(123)
+
+trainIndex <- createDataPartition(BreastCancer$Class,
+                                  p = 0.7,
+                                  list = FALSE)
+
+trainData <- BreastCancer[trainIndex, ]
+testData <- BreastCancer[-trainIndex, ]
+
+cat("Data Split into Training and Testing\n")
+
+# ----------------------------
+# 6. Train Random Forest Model
+# ----------------------------
+
+rf_model <- randomForest(Class ~ .,
+                         data = trainData,
+                         ntree = 100)
+
+cat("Random Forest Model Created\n")
+
+# Display model
+print(rf_model)
+
+# ----------------------------
+# 7. Prediction
+# ----------------------------
